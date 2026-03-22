@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="柳编数字工坊 - 体验非遗柳编技艺，感受东方编织之美">
+    <title>柳编工坊 · 经纬之间</title>
+    
+    <!-- 引入字体：思源宋体 + 手写书法体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 主样式表 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部导航栏 - 卷轴样式 -->
+<header class="app-header">
+    <div class="header-inner">
+        <h1><i class="fas fa-leaf"></i> 柳编工坊</h1>
+        <p class="subtitle">· 经纬交错 手艺新生 ·</p>
+    </div>
+    <nav class="main-nav">
+        <button class="nav-btn active" data-page="home">
+            <i class="fas fa-home"></i><span>归居</span>
+        </button>
+        <button class="nav-btn" data-page="learn">
+            <i class="fas fa-book-open"></i><span>识艺</span>
+        </button>
+        <button class="nav-btn" data-page="weave">
+            <i class="fas fa-th"></i><span>织趣</span>
+        </button>
+        <button class="nav-btn" data-page="gallery">
+            <i class="fas fa-images"></i><span>藏珍</span>
+        </button>
+    </nav>
+</header>
+
+<!-- 主内容区域 -->
+<main class="main-content">
+    
+    <!-- ==================== 首页 - 归居 ==================== -->
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="hero-decoration"></div>
+            <div class="hero-inner">
+                <div class="bamboo-left"></div>
+                <div class="bamboo-right"></div>
+                <h2>执柳为笔</h2>
+                <h2 class="sub">织就东方诗意</h2>
+                <div class="divider"></div>
+                <p>一根柳条，穿越七千年时光。<br>以指尖触碰古老智慧，让非遗在数字中焕然新生。</p>
+                <button class="big-start-btn" id="start-weaving-btn">
+                    <i class="fas fa-play-circle"></i> 开启编织之旅
+                </button>
+            </div>
+        </div>
+        
+        <div class="quick-links">
+            <div class="link-card" data-page="learn">
+                <div class="link-icon"><i class="fas fa-history"></i></div>
+                <h3>柳编史话</h3>
+                <p>探寻七千年技艺源流</p>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="link-card" data-page="weave">
+                <div class="link-icon"><i class="fas fa-hands"></i></div>
+                <h3>平编心法</h3>
+                <p>习得「压一挑一」之妙</p>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="link-card" data-page="gallery">
+                <div class="link-icon"><i class="fas fa-museum"></i></div>
+                <h3>作品雅集</h3>
+                <p>珍藏您的巧思佳作</p>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </div>
+        </div>
+        
+        <div class="quote-section">
+            <i class="fas fa-quote-left"></i>
+            <p>编筐编篓，家家都有；柳编技艺，代代相传。</p>
+            <span>—— 民间谚语</span>
+        </div>
+    </section>
+
+    <!-- ==================== 学习页面 - 识艺 ==================== -->
+    <section id="learn-page" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-feather-alt"></i> 柳编·技艺之道</h2>
+            <p>溯源 · 明法 · 悟道</p>
+        </div>
+        <div class="knowledge-cards" id="knowledge-container"></div>
+    </section>
+
+    <!-- ==================== 编织页面 - 织趣（核心交互） ==================== -->
+    <section id="weave-page" class="page">
+        <div class="weave-header">
+            <div class="weave-title">
+                <h2><i class="fas fa-th"></i> 平编 · 压一挑一</h2>
+                <p>经纬相错，自成天地</p>
+            </div>
+            <div class="controls">
+                <button id="undo-btn" class="ctrl-btn" title="回溯一步">
+                    <i class="fas fa-undo-alt"></i> 回溯
+                </button>
+                <button id="clear-btn" class="ctrl-btn" title="清空画布">
+                    <i class="fas fa-trash-alt"></i> 清空
+                </button>
+            </div>
+        </div>
+        
+        <div class="weave-area">
+            <!-- 左侧材料架 -->
+            <div class="material-palette">
+                <h4><i class="fas fa-palette"></i> 柳材架</h4>
+                <p class="palette-hint">轻点柳条，落于画布</p>
+                <div class="material-list">
+                    <div class="material-strip" data-color="#6F8C3B" data-thickness="12" data-name="竹青柳">
+                        <div class="strip-preview" style="background: #6F8C3B;"></div>
+                        <span>竹青柳</span>
+                    </div>
+                    <div class="material-strip" data-color="#C4A27A" data-thickness="12" data-name="秋色柳">
+                        <div class="strip-preview" style="background: #C4A27A;"></div>
+                        <span>秋色柳</span>
+                    </div>
+                    <div class="material-strip" data-color="#B87C4F" data-thickness="12" data-name="赭石柳">
+                        <div class="strip-preview" style="background: #B87C4F;"></div>
+                        <span>赭石柳</span>
+                    </div>
+                    <div class="material-strip" data-color="#A56336" data-thickness="12" data-name="檀棕柳">
+                        <div class="strip-preview" style="background: #A56336;"></div>
+                        <span>檀棕柳</span>
+                    </div>
+                    <div class="material-strip" data-color="#8B5A2B" data-thickness="12" data-name="古铜柳">
+                        <div class="strip-preview" style="background: #8B5A2B;"></div>
+                        <span>古铜柳</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 中央编织画布 -->
+            <div class="canvas-container">
+                <canvas id="weaving-canvas"></canvas>
+                <div class="canvas-hint" id="canvas-hint">
+                    <i class="fas fa-leaf"></i>
+                    <p>点选左侧柳条<br>轻触网格空行</p>
+                    <small>柳条落，墨韵生</small>
+                </div>
+            </div>
+            
+            <!-- 右侧操作指南 -->
+            <div class="instructions">
+                <h4><i class="fas fa-scroll"></i> 编织心法</h4>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-num">壹</span>
+                        <span class="step-text">点选左侧<span class="highlight">柳材</span></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">贰</span>
+                        <span class="step-text">轻触画布<span class="highlight">网格空行</span></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">叁</span>
+                        <span class="step-text">柳条落下，<span class="highlight">墨韵绽开</span></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">肆</span>
+                        <span class="step-text">观「压一挑一」经纬之趣</span>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="color-box warp-color"></div>
+                        <span>经线 · 脊骨</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box weft-color"></div>
+                        <span>纬线 · 柳条</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box over-color"></div>
+                        <span>柳压经 · 势显</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="weave-actions">
+            <button id="save-to-gallery" class="save-btn">
+                <i class="far fa-save"></i> 珍藏此作
+            </button>
+            <button id="share-work" class="share-btn">
+                <i class="fas fa-share-alt"></i> 分享雅意
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 作品画廊 - 藏珍 ==================== -->
+    <section id="gallery-page" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-images"></i> 藏珍阁</h2>
+            <p>君之所织，皆为珍品</p>
+        </div>
+        <div class="gallery-container" id="gallery-container">
+            <div class="empty-gallery">
+                <i class="far fa-folder-open"></i>
+                <p>作品集尚空，待君来填</p>
+                <button class="to-weave-btn" data-page="weave">前往编织</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 古风印章装饰 -->
+<div class="chop-seal" title="柳编工坊"></div>
+
+<!-- 脚本引入 -->
+<script src="weaving.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
